@@ -32,7 +32,7 @@ public class Post {
         return likes;
     }
     public void setPostId(int postId){
-        this.author = author;
+        this.postId = postId;
     }
     public void setContent(String content) {
         this.content = content;
@@ -40,5 +40,31 @@ public class Post {
 
     public void setLikes(int likes) {
         this.likes = likes;
+    }
+    @Override
+    public String toString() {
+        return "Post ID: " + postId +
+                ", Author: " + author +
+                ", Content: " + content +
+                ", Likes: " + likes;
+    }
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Post post = (Post) obj;
+
+        return postId == post.postId;
+    }
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(postId);
     }
 }
